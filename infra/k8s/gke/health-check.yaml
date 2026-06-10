@@ -1,0 +1,16 @@
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: majestic-ptolemy-5a0dc2812f-hc
+  namespace: apps-release
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        port: 8080
+        requestPath: /docs
+  targetRef:
+    group: ""
+    kind: Service
+    name: majestic-ptolemy-5a0dc2812f-srv

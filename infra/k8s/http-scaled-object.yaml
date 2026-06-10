@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: majestic-ptolemy-5a0dc2812f-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /us-west-1-backstractelb-9d3ece-coll-2f10d68d0691462d919baeb68cd7ed9b/ # e.g. /infallible-naveen-... majestic-ptolemy-5a0dc2812f/
+  scaleTargetRef:
+    name: majestic-ptolemy-5a0dc2812f-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: majestic-ptolemy-5a0dc2812f-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
